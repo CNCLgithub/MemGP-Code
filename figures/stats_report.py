@@ -20,7 +20,7 @@ from figures.fig3_retrocue import model_dynamics
 from figures.fig4_bias import (
     _human_precision_repulsion, _memgp_precision_repulsion, memgp_bias_measure,
 )
-from figures.fig5_circuit import diffusion_stats, uncertainty_rho_ci
+from figures.fig6_circuit import diffusion_stats, uncertainty_rho_ci
 
 
 def half_up(x, places=1, sign=False):
@@ -113,8 +113,8 @@ def fig2():
 
 def fig5():
     data = ns.load_npz(ns.result_path("circuit", "rnn_equiv.npz"))
-    print("Figure 5 - recurrent circuit (GP vs network on matched trials)")
-    for key, label in (("mae", "mean |error| over 100 reports (Fig. 5c)"),
+    print("Figure 6 - recurrent circuit (GP vs network on matched trials)")
+    for key, label in (("mae", "mean |error| over 100 reports (Fig. 6c)"),
                        ("err1", "|error| of one report"),
                        ("mean", "posterior mean at the probed item"),
                        ("var", "posterior variance at the probed item")):
@@ -129,13 +129,13 @@ def fig5():
     diff = ns.load_npz(ns.result_path("circuit", "bump_diffusion.npz"))
     st = diffusion_stats(diff)
     report = np.asarray(diff["report_err"], float)
-    print(f"  drift (5d): Spearman rho = {st['rho']:.2f}, 95% CI [{st['lo']:.2f}, {st['hi']:.2f}]; "
+    print(f"  drift (6d): Spearman rho = {st['rho']:.2f}, 95% CI [{st['lo']:.2f}, {st['hi']:.2f}]; "
           f"mean displacement {st['mean'][0]:.2f} -> {st['mean'][-1]:.2f} deg; "
           f"{st['disp'].shape[0]} trials; report circular SD {ns.circ_sd_deg(report):.1f} deg")
 
     unc = ns.load_npz(ns.result_path("circuit", "decoded_uncertainty.npz"))
     lo, hi = uncertainty_rho_ci(unc)
-    print(f"  uncertainty (5e): Spearman rho = {float(unc['rho']):.2f}, 95% CI [{lo:.2f}, {hi:.2f}], "
+    print(f"  uncertainty (6e): Spearman rho = {float(unc['rho']):.2f}, 95% CI [{lo:.2f}, {hi:.2f}], "
           f"p = {float(unc['p']):.1e}; {int(unc['n_trials'])} trials at N={int(unc['set_size'])}")
 
 

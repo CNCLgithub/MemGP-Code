@@ -11,13 +11,13 @@ report is one sample from that posterior. Its circular SD is the behavioral
 scale; the peak's displacement over the delay is about a degree.
 
 This script runs the *explicit* network (fixed W; Adam on m and S), not the
-full plastic GP, so the panel matches the circuit claim of Figure 5.
+full plastic GP, so the panel matches the circuit claim of Figure 6.
 
 Faithful to the single-item spatial task, we use N = 1 (one clean bump) with
 neutral maintenance.
 
 Outputs (results/circuit/):
-    bump_diffusion.npz            Fig. 5d
+    bump_diffusion.npz            Fig. 6d
     bump_diffusion_preview.png    diagnostic plot
 
 Run:  python -m experiments.circuit_bump_drift --trials 100

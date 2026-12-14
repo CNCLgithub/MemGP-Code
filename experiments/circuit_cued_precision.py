@@ -1,4 +1,4 @@
-"""Paired cued vs neutral maintenance on the explicit circuit (Figure 5f--g).
+"""Paired cued vs neutral maintenance on the explicit circuit (Figure 6f--g).
 
 A retro-cue stiffens W locally, so the width flow contracts S toward a
 narrower attractor at the attended item. Within-trial cued-vs-uncued
@@ -10,7 +10,7 @@ the same encoding-end state (cued and neutral). Posterior mean and variance
 at the probed item are recorded at delay onset and after every maintenance
 epoch.
 
-Output: results/circuit/cued_precision.npz (Fig. 5f-g)
+Output: results/circuit/cued_precision.npz (Fig. 6f-g)
 
 Run:  python -m experiments.circuit_cued_precision --trials 100 --workers 8
 """

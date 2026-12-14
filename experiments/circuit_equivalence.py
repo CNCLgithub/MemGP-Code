@@ -1,4 +1,4 @@
-"""GP vs explicit recurrent network on matched trials (Figure 5).
+"""GP vs explicit recurrent network on matched trials (Figure 6).
 
 Writes results/circuit/rnn_equiv.npz with
 
@@ -9,7 +9,7 @@ Writes results/circuit/rnn_equiv.npz with
   * per display (N = 4) and condition (neutral, cued), at the probed item:
     posterior mean and variance under the GP and under the network, the
     absolute recall error of one normalized report, and the mean absolute
-    error over 100 normalized reports (Fig. 5c);
+    error over 100 normalized reports (Fig. 6c);
   * the relative difference between the GP's and the network's variational
     mean and covariance, and a check of the network gradient against the GP.
 

@@ -1,7 +1,7 @@
 """Supplementary figure — how the prior kernel shapes the derived connectivity.
 
 The recurrent operator of the derived circuit contains the prior precision
-K_ZZ^{-1}; Fig. 5b shows -K_ZZ^{-1} for the paper's periodic kernel. This
+K_ZZ^{-1}; Fig. 6b shows -K_ZZ^{-1} for the paper's periodic kernel. This
 figure repeats that computation on the same 10 x 10 inducing grid for kernels
 of different smoothness and lengthscale.
 
@@ -9,9 +9,9 @@ Panels
   a-c  Outgoing weights -K_ZZ^{-1} from the unit at the origin for an
        exponential kernel (a), a Matern-3/2 kernel (b) and the periodic kernel
        used in the paper (c). Same product construction, grid, jitter and
-       colormap as Fig. 5b.
+       colormap as Fig. 6b.
   d-f  The paper's periodic kernel with jitter 1e-6, 1e-4 and 1e-2 added to
-       K_ZZ before inversion (a-c use 1e-3, as Fig. 5b).
+       K_ZZ before inversion (a-c use 1e-3, as Fig. 6b).
   g    Location slice of the outgoing weights (at the source color) for the
        periodic kernel across lengthscales (jitter 1e-3).
 
@@ -26,7 +26,7 @@ from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 
 from figures import nature_style as ns
-from figures.fig5_circuit import HAT_CMAP, _centered_weights
+from figures.fig6_circuit import HAT_CMAP, _centered_weights
 
 
 ns.set_style(8)
@@ -37,8 +37,8 @@ FS_MIN = 7.0
 HERE = Path(__file__).resolve().parent
 NAME = "figS_kernel_precision"
 
-M_SIDE = 10          # inducing grid side, as in Fig. 5b
-JITTER = 1e-3        # added to K_ZZ before inversion, as in Fig. 5b
+M_SIDE = 10          # inducing grid side, as in Fig. 6b
+JITTER = 1e-3        # added to K_ZZ before inversion, as in Fig. 6b
 LAM_PAPER = 10.0     # periodic lengthscale of the paper's kernel
 ELL_CMP = 36.0       # lengthscale (deg) of the comparison kernels = one grid step
 LAMS = (0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 40.0)
@@ -66,7 +66,7 @@ KERNELS = (
     ("matern32", lambda d: k_matern32(d, ELL_CMP),
      "Matérn-3/2, $\\ell=36^\\circ$"),
     ("periodic", lambda d: k_periodic(d, LAM_PAPER),
-     r"periodic, $\lambda=10$ (as Fig. 5b)"),
+     r"periodic, $\lambda=10$ (as Fig. 6b)"),
 )
 
 

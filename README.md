@@ -11,7 +11,7 @@ sensory samples, maintains the posterior through the delay under a KL
 forgetting term and optional attention weights, and reports a color by
 sampling the posterior and applying divisive normalization. Inducing points
 start on a 10 × 10 grid; their locations are learned. The recurrent network in
-Figure 5 is the same maintenance update with the geometry held fixed.
+Figure 6 is the same maintenance update with the geometry held fixed.
 
 Every figure, table and statistic in the paper can be regenerated from the
 files in `results/` in a few minutes. Rerunning the simulations that fill
@@ -68,10 +68,10 @@ root on the import path; nothing needs to be installed.
   locations, kernel hyperparameters and the prior mean. The KL term relaxes
   the posterior toward the prior. After cue onset, attention reweights the
   objective. Likelihood noise stays fixed.
-- **Circuit.** Figure 5 runs the delay as an explicit network. Inducing
+- **Circuit.** Figure 6 runs the delay as an explicit network. Inducing
   locations, the kernel and the likelihood are pinned at their encoding-end
   values, and Adam updates m and the covariance factor under
-  W = A/(σ²M) + β K_ZZ⁻¹. In the matched comparison (Fig. 5c) the GP keeps
+  W = A/(σ²M) + β K_ZZ⁻¹. In the matched comparison (Fig. 6c) the GP keeps
   updating through the delay; the network holds the geometry fixed.
 - **Retrieval** draws one joint posterior sample of f at every occupied item
   location and reports the argmax of the divisively normalized response at the
@@ -94,7 +94,7 @@ as PDF and PNG (SVG and HTML for most), source-data CSVs for Figures 4 and 5,
 Behavioral panels use **20 simulated subjects** (24 in Fig. 4g, the size of the
 human cohort it is compared with). Subject s draws every display from its own
 seed range, and error bars are SEM across subject means. Pooled distributions
-pool all trials of all subjects, as the human panels do. Figure 5 compares
+pool all trials of all subjects, as the human panels do. Figure 6 compares
 with single-neuron and decoding studies, so the trial is the unit there.
 
 | Panel | Simulated design | Plotted value | Error bar or band |
@@ -113,10 +113,10 @@ with single-neuron and decoding studies, so the trial is the unit there.
 | 4b–e (top) | 20 subjects × 100 trials per condition | bias % = 100·P(away) − 50 per subject, averaged | SEM across subjects |
 | 4b–e (bottom) | same | histogram of pooled oriented errors | none |
 | 4g | 24 subjects, σ ~ U[10°, 40°], 7 distances × 50 trials | circular SD and bias per subject, averaged over distances | none; Pearson r with least-squares line |
-| 5c | 100 displays × {neutral, cued} | mean absolute error over 100 reports, GP vs network | none; Pearson r |
-| 5d | 100 trials, N = 1 | absolute peak displacement per trial | trial-bootstrap 95% CI of the mean |
-| 5e | 100 trials, N = 4 (400 items) | circular SD of reported peaks vs absolute error | item-bootstrap 95% CI of a local-linear fit |
-| 5f–g | 100 paired trials, N = 4 | change from cue onset in posterior mean and variance | trial-bootstrap 95% CI of the mean |
+| 6c | 100 displays × {neutral, cued} | mean absolute error over 100 reports, GP vs network | none; Pearson r |
+| 6d | 100 trials, N = 1 | absolute peak displacement per trial | trial-bootstrap 95% CI of the mean |
+| 6e | 100 trials, N = 4 (400 items) | circular SD of reported peaks vs absolute error | item-bootstrap 95% CI of a local-linear fit |
+| 6f–g | 100 paired trials, N = 4 | change from cue onset in posterior mean and variance | trial-bootstrap 95% CI of the mean |
 | S2 | the 2f–h subjects | mixture w and CSD per subject, averaged; model predictions per subject, averaged | SEM across subjects |
 
 Fig. 4g plots the mean oriented error in degrees, with trials of absolute
@@ -139,11 +139,13 @@ error above 40° excluded.
 | 4b–e | `figures/fig4_bias.py` | `bias/adaptive_bias_confirm_{trials,summary}.csv` | `experiments.bias_adaptive confirm_shard --figure_only` |
 | 4f | | `data/chunharas2022/` | published data |
 | 4g | | `bias/bias_precision_trials.csv` | `experiments.bias_precision` |
-| 5a–b | `figures/fig5_circuit.py` | computed from the kernel | — |
-| 5c | | `circuit/rnn_equiv.npz` | `experiments.circuit_equivalence` |
-| 5d | | `circuit/bump_diffusion.npz` | `experiments.circuit_bump_drift` |
-| 5e | | `circuit/decoded_uncertainty.npz` | `experiments.circuit_decoded_uncertainty` |
-| 5f–g | | `circuit/cued_precision.npz` | `experiments.circuit_cued_precision` |
+| 5a–b, 5d–i | `figures/fig5_experiments.py` | `data/memgp_experiments/exp{1,2,3}_human_*.csv` | online experiments (see `data/README.md`) |
+| 5c | | the same, and `setsize/setsize_misbinding_trials.csv` | `experiments.setsize_subjects misbinding` |
+| 6a–b | `figures/fig6_circuit.py` | computed from the kernel | — |
+| 6c | | `circuit/rnn_equiv.npz` | `experiments.circuit_equivalence` |
+| 6d | | `circuit/bump_diffusion.npz` | `experiments.circuit_bump_drift` |
+| 6e | | `circuit/decoded_uncertainty.npz` | `experiments.circuit_decoded_uncertainty` |
+| 6f–g | | `circuit/cued_precision.npz` | `experiments.circuit_cued_precision` |
 | S1 | `figures/figS_gp_prior.py` | none (prior samples drawn in the script) | — |
 | S2, Table S2 | `figures/figS_model_comparison.py` | `setsize/model_comparison_subjects_{ic,curves}.csv` | `experiments.setsize_model_comparison` |
 | Table S1 | `figures/tables.py` | `memgp/configs/*.yaml` | — |

@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PYTHON="${PYTHON:-python}"
-ALL=(fig1_concept fig2_setsize fig3_retrocue fig4_bias fig5_circuit
+ALL=(fig1_concept fig2_setsize fig3_retrocue fig4_bias fig5_experiments fig6_circuit
      figS_gp_prior figS_model_comparison tables stats_report)
 TARGETS=("${@:-${ALL[@]}}")
 

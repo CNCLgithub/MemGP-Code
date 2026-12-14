@@ -1,4 +1,4 @@
-"""Figure 5 — recurrent implementation and contact with neural data.
+"""Figure 6 — recurrent implementation and contact with neural data.
 
 The circuit that performs MemGP maintenance is a Mexican-hat recurrent network,
 and three of its properties match what neurophysiology has measured.
@@ -49,8 +49,8 @@ DATA_PATH = CIRCUIT / "rnn_equiv.npz"
 DIFF_PATH = CIRCUIT / "bump_diffusion.npz"
 UNC_PATH = CIRCUIT / "decoded_uncertainty.npz"
 VAR_PATH = CIRCUIT / "cued_precision.npz"
-OUT = Path(ns.out_path("fig5_circuit"))
-SOURCE = OUT.parent / "fig5_circuit_source_data.csv"
+OUT = Path(ns.out_path("fig6_circuit"))
+SOURCE = OUT.parent / "fig6_circuit_source_data.csv"
 
 INK = ns.INK
 BLUE = ns.MEM
@@ -698,7 +698,7 @@ def write_html(svg_path, width=FIG_W, height=FIG_H):
     svg = svg_path.read_text()
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Figure 5 - Recurrent implementation and contact with neural data</title>
+<title>Figure 6 - Recurrent implementation and contact with neural data</title>
 <style>
 @page {{ size: {width}in {height}in; margin: 0; }}
 html, body {{ margin: 0; padding: 0; background: white; }}
@@ -793,7 +793,7 @@ def main():
     fig.savefig(OUT.with_suffix(".pdf"), bbox_inches=None, facecolor="white")
     plt.close(fig)
     print(
-        f"saved fig5_circuit.html / .svg / .pdf / .png\n"
+        f"saved fig6_circuit.html / .svg / .pdf / .png\n"
         f"  RDM r={rdm_r:.6f}, median mismatch={np.median(mismatch):.2e}, "
         f"recall r={err_stats['r']:.4f} (n={err_stats['n']} trials)\n"
         f"  diffusion rho={st_e['rho']:.3f} "

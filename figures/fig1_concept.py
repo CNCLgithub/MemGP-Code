@@ -24,7 +24,7 @@ ns.set_style(9)
 # axis/label text stays in the Arial sans family.
 mpl.rcParams["mathtext.fontset"] = "cm"
 
-# Same two items as Fig. 5a, so the reader can track one pair through the
+# Same two items as Fig. 6a, so the reader can track one pair through the
 # paper: (location, color) in degrees, plus the wheel color of that feature.
 def _feature_hex(c_deg):
     rgb = np.clip(ns.color_to_rgb(float(c_deg)), 0.0, 1.0)

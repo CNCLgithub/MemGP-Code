@@ -12,14 +12,14 @@ location has a width; the report is a single sample of that posterior. So the
 width of the decoded distribution should predict the single-trial recall error.
 
 This script runs the *explicit* network (fixed W; Adam on m and S), not the
-full plastic GP, so the panel matches the circuit claim of Figure 5.
+full plastic GP, so the panel matches the circuit claim of Figure 6.
 
 Width here is the circular SD of the recalled colour over independent samples
 of the same posterior, drawn separately from the sample that produced the
 report. The shift Fisher information 1/sqrt(J) is kept for comparison.
 
 Outputs (results/circuit/):
-    decoded_uncertainty.npz            Fig. 5e
+    decoded_uncertainty.npz            Fig. 6e
     decoded_uncertainty_preview.png    diagnostic plot
 
 Run:  python -m experiments.circuit_decoded_uncertainty --trials 100 --set-size 4
